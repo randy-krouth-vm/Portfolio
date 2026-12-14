@@ -42,9 +42,9 @@ function ProjectPage() {
             <div className="project-eyebrow-row">
               <p className="eyebrow">
                 <span className="eyebrow-dot" />
-                Project in progress
+                {project.pdfUrl ? "Research Paper" : "Project in progress"}
               </p>
-              <span className="project-wip">WIP</span>
+              {!project.pdfUrl ? <span className="project-wip">WIP</span> : null}
             </div>
             <h1 className="page-title">{project.title}</h1>
             <p className="page-lede">{project.description}</p>
@@ -60,8 +60,8 @@ function ProjectPage() {
       <section className="section project-body">
         <div className="container project-layout">
           <Reveal as="figure" className="project-figure">
-            <div className="project-figure-media">
-              <img src={projectImage(project.image)} alt={project.title} />
+            <div className={`project-figure-media${project.pdfUrl ? " project-document-preview" : ""}`}>
+              <img src={projectImage(project.image)} alt={`First page preview of ${project.title}`} loading="eager" fetchPriority="high" decoding="async" />
             </div>
             <figcaption>{project.caption}</figcaption>
           </Reveal>
@@ -80,11 +80,14 @@ function ProjectPage() {
                 <dt>Stack</dt>
                 <dd>{project.stack.join(" \u00b7 ")}</dd>
               </div>
-              <div>
-                <dt>Status</dt>
-                <dd>In progress</dd>
-              </div>
+              {project.pdfUrl ? <div><dt>Format</dt><dd>PDF document</dd></div> : <div><dt>Status</dt><dd>In progress</dd></div>}
             </dl>
+
+            {project.pdfUrl ? (
+              <a className="btn btn-primary" href={`${import.meta.env.BASE_URL}${project.pdfUrl}`} target="_blank" rel="noopener noreferrer">
+                Open full paper
+              </a>
+            ) : null}
 
             <Link to="/projects" className="btn btn-ghost">
               Back to all projects

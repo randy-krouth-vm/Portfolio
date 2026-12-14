@@ -916,7 +916,7 @@ function Part({ part }) {
     if (part.type === "icon") {
         return (
             <div className={`design-part design-part--icon${part.icon ? " is-glyph" : ""}`} style={box}>
-                {part.icon ? <DesignIcon role={part.icon} /> : <img src={assetUrl(part.src)} alt="" draggable={false} />}
+                {part.icon ? <DesignIcon role={part.icon} /> : <img src={assetUrl(part.src)} alt="" loading="lazy" decoding="async" draggable={false} />}
             </div>
         );
     }

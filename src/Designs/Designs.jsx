@@ -17,7 +17,7 @@ const HINTS = {
 const PreviewBody = memo(function PreviewBody({ design }) {
     if (design.kind === "canvas") return <DesignCanvas design={design} />;
     if (design.kind === "checklist") return <SecurityChecklist design={design} preview />;
-    return <img src={assetUrl(design.image)} alt={design.title} loading="lazy" />;
+    return <img src={assetUrl(design.image)} alt={design.title} loading="lazy" decoding="async" />;
 });
 
 /*
@@ -144,7 +144,7 @@ function Designs() {
                         ) : openDesign.kind === "checklist" ? (
                             <SecurityChecklist design={openDesign} resetToken={resetToken} />
                         ) : (
-                            <img className="designModalImage" src={assetUrl(openDesign.image)} alt={openDesign.title} />
+                            <img className="designModalImage" src={assetUrl(openDesign.image)} alt={openDesign.title} loading="eager" decoding="async" />
                         )}
                     </div>
                 </div>

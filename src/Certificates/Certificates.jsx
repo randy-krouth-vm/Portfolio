@@ -371,12 +371,13 @@ export default function Certificates() {
             <h3>{selectedCard.title}</h3>
             <div className={`certModalFrame${selectedCard.fileType === "image" ? " certModalFrameImage" : " certModalFrameDoc"}`}>
               {selectedCard.fileType === "image" ? (
-                <img className="certModalMedia certModalImage" src={selectedCard.fileUrl} alt={selectedCard.title} />
+                <img className="certModalMedia certModalImage" src={selectedCard.fileUrl} alt={selectedCard.title} loading="eager" decoding="async" />
               ) : selectedCard.isPdf ? (
                 <iframe
                   className="certModalMedia certModalPdf"
                   src={`${selectedCard.fileUrl}#page=1&view=FitH`}
                   title={`${selectedCard.title} full preview`}
+                  loading="lazy"
                 />
               ) : (
                 <div className="certPlaceholder certModalMedia certModalPdf">Preview unavailable</div>

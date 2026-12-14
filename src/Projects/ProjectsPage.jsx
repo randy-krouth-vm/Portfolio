@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import Reveal from "../Reveal.jsx";
 import { PROJECTS, projectImage } from "./projects.js";
+import { getCardImage } from "./cardImages.js";
 import "./ProjectsPage.css";
 
 function ProjectsPage() {
@@ -41,9 +42,12 @@ function ProjectsPage() {
               >
                 <div className="project-index-media">
                   <img
-                    src={projectImage(project.image)}
+                    src={projectImage(getCardImage(project.image).src)}
                     alt={project.title}
                     loading="lazy"
+                    decoding="async"
+                    width={getCardImage(project.image).width}
+                    height={getCardImage(project.image).height}
                   />
                 </div>
                 <div className="project-index-body">

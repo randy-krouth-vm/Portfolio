@@ -2,6 +2,16 @@ export const projectImage = (image) => `${import.meta.env.BASE_URL}${image}`;
 
 export const PROJECTS = [
   {
+    slug: "term-paper",
+    title: "Term Paper: Evaluation of C# Programming Language",
+    image: "projects_web/TermPaper.png",
+    caption: "Research Paper",
+    description: "An academic paper examining C# and its use across modern software development.",
+    snapshot: "The paper reviews C# as a versatile language for web, back-end, and application development, including its interoperability with other languages and the .NET ecosystem.",
+    stack: ["C#", ".NET", "Research Paper", "PDF"],
+    pdfUrl: "Krouth_Randall_TermPaper.pdf",
+  },
+  {
     slug: "data-converter",
     title: "Data Converter",
     image: "projects_web/DataConverter.png",

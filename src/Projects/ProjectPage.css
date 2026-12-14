@@ -2,6 +2,14 @@
     background: #ffffff;
 }
 
+.project-document-preview {
+    background: #f5f5f5;
+}
+
+.project-document-preview img {
+    object-fit: contain;
+}
+
 .project-hero {
     padding-bottom: clamp(2rem, 4vw, 3rem);
 }
@@ -186,6 +194,10 @@
 
 .project-aside .btn {
     width: 100%;
+}
+
+.project-aside .btn + .btn {
+    margin-top: 0.65rem;
 }
 
 .project-missing {

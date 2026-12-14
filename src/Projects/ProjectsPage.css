@@ -81,6 +81,10 @@
     object-fit: contain;
 }
 
+.project-document-media {
+    background: #f5f5f5;
+}
+
 .project-index-body {
     display: flex;
     flex: 1;
